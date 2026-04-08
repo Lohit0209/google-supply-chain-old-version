@@ -19,13 +19,13 @@ export const RiskHeatmap: React.FC<Props> = ({ risk }) => {
     { subject: 'OPERATIONAL', A: risk.operational, fullMark: 100 },
     { subject: 'ENVIRONMENT', A: risk.environmental, fullMark: 100 },
     { subject: 'GEOPOLITIC', A: risk.geopolitical, fullMark: 100 },
-    { subject: 'PRODUCT_SENS', A: risk.cargoSpecific, fullMark: 100 },
+    { subject: 'Cargo Specific', A: risk.cargoSpecific, fullMark: 100 },
   ];
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48 }}>
       <div style={{ height: 340, background: 'rgba(0,0,0,0.3)', padding: 32, borderRadius: 24, border: '1.5px solid var(--border-dim)' }}>
-        <h4 style={{ fontSize: 10, fontWeight: 900, color: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 32 }}>NETWORK_RISK_GEOMETRY</h4>
+        <h4 style={{ fontSize: 10, fontWeight: 900, color: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 32 }}>Network Risk Geometry</h4>
         <ResponsiveContainer width="100%" height="85%">
           <RadarChart cx="50%" cy="50%" outerRadius="80%" data={radarData}>
             <PolarGrid stroke="rgba(255,255,255,0.05)" />
@@ -38,16 +38,16 @@ export const RiskHeatmap: React.FC<Props> = ({ risk }) => {
 
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
         <div style={{ marginBottom: 40 }}>
-          <h4 style={{ fontSize: 10, fontWeight: 900, color: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 16 }}>COMPOSITE_INDEX</h4>
+          <h4 style={{ fontSize: 10, fontWeight: 900, color: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 16 }}>Composite Index</h4>
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
              <span style={{ fontSize: 64, fontWeight: 900, color: risk.total > 60 ? 'var(--accent-rose)' : risk.total > 30 ? 'var(--accent-amber)' : 'var(--accent-emerald)', letterSpacing: '-0.06em', lineHeight: 0.8 }}>
                {risk.total}
              </span>
-             <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-label)' }}>/100 RISK_WEIGHT</span>
+             <span style={{ fontSize: 13, fontWeight: 800, color: 'var(--text-label)' }}>/100 Risk Weight</span>
           </div>
         </div>
 
-        <h4 style={{ fontSize: 10, fontWeight: 900, color: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 20 }}>EXECUTION_ALERTS</h4>
+        <h4 style={{ fontSize: 10, fontWeight: 900, color: 'var(--text-label)', textTransform: 'uppercase', letterSpacing: '0.15em', marginBottom: 20 }}>Execution Alerts</h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {risk.breakdown.length > 0 ? (
             risk.breakdown.map((b, i) => (

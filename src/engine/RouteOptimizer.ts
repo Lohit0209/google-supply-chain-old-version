@@ -1,4 +1,4 @@
-import { CARRIERS } from '../data/logisticsData';
+import { CARRIERS, HUBS } from '../data/logisticsData';
 import type { Hub, Carrier } from '../data/logisticsData';
 import { RiskModeler } from './RiskModeler';
 import type { RiskScore, ShipmentParams } from './RiskModeler';
@@ -96,13 +96,23 @@ export class RouteOptimizer {
     const recommended = this.buildRecommendation(scenarios, params);
     scenarios.push(recommended);
 
+    // AI Strategic Pivot for Rerouting
+    const pivot = this.findStrategicPivot(params, origin, destination, signals, chaosLevel);
+    if (pivot) scenarios.push(pivot);
+
     return scenarios.map(s => this.applySLA(s, params));
   }
 
   private static calculateDistance(coord1: [number, number], coord2: [number, number]): number {
-    const dLat = coord1[0] - coord2[0];
-    const dLon = coord1[1] - coord2[1];
-    return Math.round(Math.sqrt(dLat * dLat + dLon * dLon) * 111.32);
+    const R = 6371; // Earth radius in km
+    const dLat = (coord2[0] - coord1[0]) * Math.PI / 180;
+    const dLon = (coord2[1] - coord1[1]) * Math.PI / 180;
+    const a = 
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(coord1[0] * Math.PI / 180) * Math.cos(coord2[0] * Math.PI / 180) * 
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return Math.round(R * c);
   }
 
   private static createScenario(
@@ -128,22 +138,25 @@ export class RouteOptimizer {
       carrier = CARRIERS.find(c => c.id === (isEsgFocus ? 'maersk' : 'cma')) || CARRIERS[2];
     }
     
-    // TRANSIT DYNAMICS with Chaos impact
+    // TRANSIT DYNAMICS - Professional Deterministic Model
     const speedKmh = mode === 'air' ? 850 : (mode === 'sea' ? 35 : 85);
     const disruptionLatency = (disruptionAnalysis.isDisrupted ? (disruptionAnalysis.relevantDisruptions[0].severity * 8) : 0) * (1 + chaosLevel * 2);
-    const transitJitter = (Math.random() * 2) * (1 + signals.weather + chaosLevel);
-    const timeDays = Math.max(1, Math.round((distance / speedKmh) / 24) + transitJitter + disruptionLatency);
+    
+    // Replace random jitter with deterministic calculation based on environmental signals
+    const environmentalBuffer = (signals.weather * 1.5) + (chaosLevel * 2); 
+    const baseTimeDays = (distance / speedKmh) / 24;
+    const timeDays = Math.max(1, Math.round(baseTimeDays + environmentalBuffer + disruptionLatency));
     
     // ESG CALCULATIONS (Google Hackathon Feature)
-    const co2Rate = mode === 'air' ? 0.8 : (mode === 'sea' ? 0.02 : 0.15); // kg CO2 per kg per km
-    const rawCo2 = params.weight * (distance/1000) * co2Rate;
+    // Refined rates based on industry tkm (tonne-kilometer) standards
+    const co2Rate = mode === 'air' ? 0.75 : (mode === 'sea' ? 0.015 : 0.12); // kg CO2 per tonne-km
+    const rawCo2 = (params.weight / 1000) * distance * co2Rate;
     const isNetZero = isEsgFocus || mode === 'sea';
     const carbonOffset = isNetZero ? (rawCo2 * 0.15) : 0; // Credits cost
 
     // FINANCIALS
     const manifestFreights: string[] = [];
     const manifestDuties: string[] = [];
-    const manifestEsg: string[] = [];
 
     const marketRateKg = mode === 'air' ? 6.50 : (mode === 'road' ? 0.45 : 0.12);
     const chaosPremium = 1 + (chaosLevel * 0.5);
@@ -196,8 +209,8 @@ export class RouteOptimizer {
       totalCostRange: [breakdown.totalRange[0], breakdown.totalRange[1]],
       confidence, totalRisk: risk.total, co2kg: rawCo2, isNetZero,
       segments: [{ mode, from: origin, to: destination, carrier, distance, timeDays, cost: totalCost, risk, breakdown }],
-      description: isEsgFocus ? 'GREEN_TACTICAL' : 'STANDARD_TACTICAL',
-      rationale: disruptionAnalysis.isDisrupted ? `CHAOS_MITIGATION: ${disruptionAnalysis.mitigationStrategy}` : 'OPTIMIZED_PATH',
+      description: isEsgFocus ? 'Green Tactical' : 'Standard Tactical',
+      rationale: disruptionAnalysis.isDisrupted ? `Chaos Mitigation: ${disruptionAnalysis.mitigationStrategy}` : 'Optimized Path',
       activeDisruptions: disruptionAnalysis.relevantDisruptions,
       shapImportance
     };
@@ -220,5 +233,56 @@ export class RouteOptimizer {
       return score(a) - score(b);
     });
     return { ...sorted[0], name: 'AI SELECTION', isRecommended: true };
+  }
+
+  /**
+   * ADVANCED ALGORITHM: Multi-hub pathfinding for rerouting.
+   * Discovers alternative routes through global hubs to bypass active disruption zones.
+   */
+  static findStrategicPivot(
+    params: ShipmentParams,
+    origin: Hub,
+    destination: Hub,
+    signals: { weather: number; news: number },
+    chaosLevel: number
+  ): Scenario | null {
+    const directAnalysis = DisruptionEngine.analyzeRoute(origin, destination);
+    if (!directAnalysis.isDisrupted && chaosLevel < 0.3) return null;
+
+    const candidates = HUBS.filter(h => h.id !== origin.id && h.id !== destination.id);
+    let bestPivot: { hub: Hub, scenario: Scenario } | null = null;
+    let minPenalty = Infinity;
+
+    candidates.forEach(hub => {
+      const leg1 = DisruptionEngine.analyzeRoute(origin, hub);
+      const leg2 = DisruptionEngine.analyzeRoute(hub, destination);
+
+      if (!leg1.isDisrupted && !leg2.isDisrupted) {
+        const d1 = this.calculateDistance(origin.coordinates, hub.coordinates);
+        const d2 = this.calculateDistance(hub.coordinates, destination.coordinates);
+        const totalDist = d1 + d2;
+        
+        const scenario = this.createScenario(
+          `Pivot via ${hub.city}`, 'MULTIMODAL', 'air', totalDist, params, origin, destination, signals, false, chaosLevel
+        );
+
+        const penalty = totalDist + (hub.congestionIndex * 1000);
+        if (penalty < minPenalty) {
+          minPenalty = penalty;
+          bestPivot = { hub, scenario };
+        }
+      }
+    });
+
+    if (bestPivot) {
+      const { hub, scenario } = bestPivot as any;
+      return {
+        ...scenario,
+        name: 'STRATEGIC PIVOT',
+        rationale: `GEMINI_PATHFINDER: Detected critical bottleneck. Rerouting via ${hub.city} [${hub.name}] to bypass disruption zones.`,
+        isRecommended: true
+      };
+    }
+    return null;
   }
 }

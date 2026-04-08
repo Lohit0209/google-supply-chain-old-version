@@ -86,7 +86,7 @@ export const LocationSearch: React.FC<Props> = ({ label, placeholder, initialVal
         }}>
           {isLoading && suggestions.length === 0 && (
             <div style={{ padding: 12, fontSize: 10, color: 'var(--text-label)', textAlign: 'center' }}>
-              SEARCHING_GLOBAL_HUBS...
+              Searching Global Hubs...
             </div>
           )}
           {suggestions.map((hub) => (

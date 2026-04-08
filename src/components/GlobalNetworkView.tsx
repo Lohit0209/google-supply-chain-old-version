@@ -56,7 +56,7 @@ export const GlobalNetworkView: React.FC<Props> = ({ chaosLevel, setChaosLevel }
            {chaosLevel > 0.5 && (
              <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: 'rgba(239, 68, 68, 0.8)', padding: '12px 20px', borderRadius: 12, border: '1px solid var(--accent-rose)', backdropFilter: 'blur(12px)', animation: 'pulse-slow 1s infinite' }}>
                 <ChaosIcon size={16} color="white" />
-                <div style={{ fontSize: 13, fontWeight: 900, color: 'white', letterSpacing: 1 }}>CRITICAL_FAIL_STATE</div>
+                <div style={{ fontSize: 13, fontWeight: 900, color: 'white', letterSpacing: 1 }}>Critical Fail State</div>
              </div>
            )}
         </div>

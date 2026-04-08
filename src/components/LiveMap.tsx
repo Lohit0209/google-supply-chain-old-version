@@ -69,7 +69,7 @@ export const LiveMap: React.FC<Props> = ({ origin, destination }) => {
         <Marker position={origin.coordinates}>
           <Popup>
             <div style={{ color: '#000', fontSize: '11px' }}>
-              <div style={{ fontWeight: 900, color: 'var(--accent-primary)', marginBottom: 2 }}>ORIGIN_HUB</div>
+              <div style={{ fontWeight: 900, color: 'var(--accent-primary)', marginBottom: 2 }}>Origin Hub</div>
               <strong>{origin.name}</strong><br/>
               {origin.city}, {origin.country}
             </div>
@@ -78,7 +78,7 @@ export const LiveMap: React.FC<Props> = ({ origin, destination }) => {
         <Marker position={destination.coordinates}>
           <Popup>
             <div style={{ color: '#000', fontSize: '11px' }}>
-              <div style={{ fontWeight: 900, color: 'var(--accent-rose)', marginBottom: 2 }}>DESTINATION_TERMINAL</div>
+              <div style={{ fontWeight: 900, color: 'var(--accent-rose)', marginBottom: 2 }}>Destination Terminal</div>
               <strong>{destination.name}</strong><br/>
               {destination.city}, {destination.country}
             </div>

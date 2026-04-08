@@ -104,7 +104,7 @@ export const CurrencySelector: React.FC = () => {
              <div style={{ display: 'flex', alignItems: 'center', gap: 6, color: 'var(--text-label)' }}>
                 <RefreshCw size={10} className={isLoading ? 'spin' : ''} />
                 <span style={{ fontSize: 8, fontWeight: 800 }}>
-                  {isLoading ? 'SYNCING_RATES...' : `UPDATED: ${lastUpdated || 'RECENTLY'}`}
+                  {isLoading ? 'Syncing Rates...' : `Updated: ${lastUpdated || 'Recently'}`}
                 </span>
              </div>
              <div style={{ fontSize: 7, color: 'var(--text-label)', opacity: 0.6, marginTop: 4 }}>

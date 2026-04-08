@@ -35,7 +35,7 @@ export const ShapExplainabilityView: React.FC<Props> = ({ scenarios }) => {
               <p style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>MONETARY IMPACT ANALYSIS (SHAP-VAL)</p>
            </div>
            <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-              <div style={{ fontSize: 10, fontWeight: 900, color: 'var(--text-muted)', marginBottom: 4 }}>TARGET_VECTOR_COST</div>
+              <div style={{ fontSize: 10, fontWeight: 900, color: 'var(--text-muted)', marginBottom: 4 }}>Target Vector Cost</div>
               <div style={{ fontSize: 22, fontWeight: 900, color: 'var(--accent-emerald)' }}>{format(recommended.totalCost)}</div>
            </div>
         </div>

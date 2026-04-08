@@ -152,7 +152,7 @@ export const Dashboard: React.FC = () => {
                     <div className="dropdown-panel" style={{ width: 220, right: 0, left: 'auto' }}>
                       {['BEST', 'CHEAPEST', 'FASTEST', 'LOWEST_RISK'].map(s => (
                         <button key={s} onClick={() => { setSortBy(s as any); setIsSortOpen(false); }} className={`dropdown-item ${sortBy === s ? 'active' : ''}`}>
-                          {s}
+                          {s === 'LOWEST_RISK' ? 'Lowest Risk' : s.charAt(0) + s.slice(1).toLowerCase()}
                         </button>
                       ))}
                     </div>

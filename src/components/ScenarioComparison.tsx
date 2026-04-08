@@ -58,11 +58,11 @@ export const ScenarioComparison: React.FC<Props> = ({ scenarios, onSelect, selec
           
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: 'var(--text-label)', fontSize: 8, fontWeight: 800 }}>TRANSIT_ETA</span>
+              <span style={{ color: 'var(--text-label)', fontSize: 8, fontWeight: 800 }}>Transit ETA</span>
               <span style={{ fontWeight: 900, fontSize: 11, fontFamily: 'monospace' }}>{s.totalTime}D</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ color: 'var(--text-label)', fontSize: 8, fontWeight: 800 }}>MISSION_COST_RANGE</span>
+              <span style={{ color: 'var(--text-label)', fontSize: 8, fontWeight: 800 }}>Mission Cost Range</span>
               <span style={{ fontWeight: 900, fontSize: 10, color: 'var(--accent-emerald)', fontFamily: 'monospace' }}>
                 {format(s.totalCostRange[0])} – {format(s.totalCostRange[1])}
               </span>

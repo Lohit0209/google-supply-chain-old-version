@@ -66,8 +66,8 @@ export class DisruptionEngine {
       relevantDisruptions: relevant,
       riskDelta,
       mitigationStrategy: relevant.length > 0 
-        ? `RE-VECTORING: Detected ${relevant.length} tactical bottleneck(s). Diverting via safe-harbor hubs and applying contingency buffering.`
-        : 'PATH_CLEAR: No active strategic disruptions detected on this vector.'
+        ? `Re-Vectoring: Detected ${relevant.length} tactical bottleneck(s). Diverting via safe-harbor hubs and applying contingency buffering.`
+        : 'Path Clear: No active strategic disruptions detected on this vector.'
     };
   }
 

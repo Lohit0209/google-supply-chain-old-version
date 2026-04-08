@@ -38,12 +38,12 @@ export const RiskAlertsView: React.FC<Props> = ({ globalRisk }) => {
                </div>
                <div>
                   <h3 style={{ fontSize: 20, fontWeight: 800, textTransform: 'uppercase', letterSpacing: 1 }}>Mission Safety Intelligence</h3>
-                  <p style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>PREEMPTIVE_THREAT_MONITORING: ON</p>
+                  <p style={{ fontSize: 13, color: 'var(--text-muted)', fontWeight: 600 }}>Preemptive Threat Monitoring: ON</p>
                </div>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(255,255,255,0.03)', padding: '12px 24px', borderRadius: 12, border: '1px solid var(--border-dim)' }}>
                <Radio size={14} color="var(--accent-emerald)" className="pulse-slow" />
-               <div style={{ fontSize: 11, fontWeight: 800 }}>LIVE_TELEMETRY_SYNC</div>
+               <div style={{ fontSize: 11, fontWeight: 800 }}>Live Telemetry Sync</div>
             </div>
          </div>
 
@@ -99,7 +99,7 @@ export const RiskAlertsView: React.FC<Props> = ({ globalRisk }) => {
                  { label: 'Carrier Stability', val: '98.1%', icon: ShieldCheck, col: 'var(--accent-emerald)' },
                  { label: 'Vector Volatility', val: 'MODERATE', icon: Activity, col: 'var(--accent-amber)' },
                  { label: 'Tactical Redundancy', val: 'LEVEL-4', icon: Zap, col: 'var(--accent-cyan)' },
-                 { label: 'ETA Variance', val: 'LOW_SIGMA', icon: Clock, col: 'var(--accent-emerald)' }
+                 { label: 'ETA Variance', val: 'Low Sigma', icon: Clock, col: 'var(--accent-emerald)' }
                ].map(item => (
                  <div key={item.label} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-dim)', paddingBottom: 16 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
@@ -115,7 +115,7 @@ export const RiskAlertsView: React.FC<Props> = ({ globalRisk }) => {
             <div style={{ marginTop: 'auto', background: 'rgba(99, 102, 241, 0.08)', padding: 24, borderRadius: 16, border: '1px solid rgba(99, 102, 241, 0.2)' }}>
                <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
                   <Triangle size={14} fill="var(--accent-primary)" stroke="none" />
-                  <div style={{ fontSize: 11, fontWeight: 900, color: 'var(--accent-primary)', letterSpacing: 1 }}>RESILIENCE_CORE_STATUS</div>
+                  <div style={{ fontSize: 11, fontWeight: 900, color: 'var(--accent-primary)', letterSpacing: 1 }}>Mission Resilience Status</div>
                </div>
                <p style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                   The network transition architecture is operating in <strong>high-availability</strong> state. Multi-mode contingency buffers have been pre-allocated to all tactical vectors.
